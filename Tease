@@ -1,233 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MASS COLLECTIVE COMICS - SECURE INFORMATION</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-
-    body {
-      margin: 0;
-      padding: 0;
-      background: #000;
-      color: #00ff41;
-      font-family: 'VT323', monospace;
-      overflow: hidden;
-    }
-
-    .bg-logo {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      opacity: 0.09;
-      width: 85%;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .header {
-      background: linear-gradient(#000000, #000);
-      border-bottom: 3px solid #3b0069;
-      padding: 15px;
-      text-align: center;
-      position: relative;
-      z-index: 10;
-    }
-
-    .header h1 {
-      margin: 0;
-      font-size: 2.4rem;
-      letter-spacing: 6px;
-      text-shadow: 0 0 15px #00ff41;
-    }
-
-    .terminal {
-      width: 560px;
-      margin: 80px auto;
-      background: #000;
-      border: 3px solid #00ff41;
-      box-shadow: 0 0 40px #00ff41;
-      padding: 25px;
-    }
-
-    .terminal-header {
-      background: #001f3f;
-      padding: 10px;
-      text-align: center;
-      font-size: 1.4rem;
-      border-bottom: 2px solid #00ff41;
-      margin-bottom: 20px;
-    }
-
-    .prompt {
-      margin: 15px 0 8px;
-      color: #00cc33;
-    }
-
-    input {
-      background: #000;
-      border: none;
-      color: #00ff41;
-      font-family: 'VT323', monospace;
-      font-size: 1.6rem;
-      padding: 8px 0;
-      width: 100%;
-      outline: none;
-    }
-
-    button {
-      background: #001f3f;
-      color: #00ff41;
-      border: 2px solid #00ff41;
-      padding: 15px;
-      font-size: 1.6rem;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 20px;
-      transition: all 0.3s;
-    }
-
-    button:hover {
-      background: #00ff41;
-      color: #000;
-      box-shadow: 0 0 25px #00ff41;
-    }
-
-    #status {
-      margin-top: 15px;
-      min-height: 28px;
-      text-align: center;
-      font-size: 1.3rem;
-    }
-
-    .dashboard {
-      display: none;
-      min-height: 100vh;
-      background: rgba(10,10,10,0.97);
-      padding: 40px 20px;
-      text-align: center;
-      position: relative;
-      z-index: 5;
-    }
-
-    .dashboard h2 {
-      font-size: 3rem;
-      margin: 30px 0 60px;
-      text-shadow: 0 0 20px #00ff41;
-    }
-
-    .files-btn {
-      display: inline-block;
-      width: 480px;
-      padding: 45px 30px;
-      background: #001f3f;
-      border: 6px solid #00ff41;
-      color: #00ff41;
-      font-size: 2.8rem;
-      text-decoration: none;
-      box-shadow: 0 0 50px #00ff41;
-      transition: all 0.3s;
-    }
-
-    .files-btn:hover {
-      background: #00ff41;
-      color: #000;
-      transform: scale(1.12);
-      box-shadow: 0 0 70px #00ff41;
-    }
-
-    .scanline {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: linear-gradient(transparent, rgba(0,255,65,0.04), transparent);
-      background-size: 100% 400%;
-      animation: scan 10s linear infinite;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    @keyframes scan {
-      0% { background-position: 0 0; }
-      100% { background-position: 0 400%; }
-    }
-  </style>
+    <title>MASS COLLECTIVE COMICS</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <img src="https://files.oaiusercontent.com/file-VdAIX?se=2026-03-25T00%3A00%3A00Z&sp=r&sv=2024-08-04&sr=b&rscc=max-age%3D3628800%2C%20immutable&rscd=attachment%3B%20filename%3D2026_03_24_070_Kleki-removebg-preview.png" 
-       class="bg-logo" alt="DoTD Logo">
+<div class="container">
+    <h1>MASS COLLECTIVE COMICS</h1>
+    <p class="subtitle">RESTRICTED ACCESS</p>
 
-  <div id="loginScreen">
-    <div class="header">
-      <h1>Mass Collective</h1>
-      <p style="margin:8px 0 0; font-size:1.4rem; color:#00cc33;">CLASSIFIED - LEVEL 7 TERMINAL ACCESS</p>
-    </div>
+    <input type="password" id="password" placeholder="Enter Password">
+    <button onclick="checkPassword()">ENTER</button>
 
-    <div class="terminal">
-      <div class="terminal-header">SECURE ACCESS PROTOCOL v4.2.1</div>
-      
-      <div class="prompt">ENTER AUTHORIZATION CODE:</div>
-      <input type="password" id="codeInput" maxlength="10" autocomplete="off" placeholder="••••••••••">
-      
-      <button onclick="attemptLogin()">VERIFY &amp; DECRYPT</button>
-      
-      <div id="status"></div>
-    </div>
-  </div>
+    <p id="error"></p>
+</div>
 
-  <div id="dashboard" class="dashboard">
-    <div class="header">
-      <h1>DEPARTMENT OF TACTICAL DEFENSE</h1>
-      <p style="margin:8px 0 0; font-size:1.4rem;">OPERATIONAL COMMAND CENTER • CLEARED ACCESS</p>
-    </div>
+<script>
+function checkPassword() {
+    var password = document.getElementById("password").value;
 
-    <h2>WELCOME, OPERATIVE</h2>
-    
-    <a href="https://docs.google.com/document/d/1xNSKJ9JRAe2U6h7VRra-_iG9cbw-ca1LXzr6dr-S0II/edit" 
-       target="_blank" class="files-btn">
-     ACCESS
-    </a>
-
-    <p style="margin-top:100px; opacity:0.6; font-size:1.3rem;">
-      All sessions are monitored • Executive Order 14792
-    </p>
-  </div>
-
-  <div class="scanline"></div>
-
-  <script>
-    function attemptLogin() {
-      const input = document.getElementById("codeInput");
-      const status = document.getElementById("status");
-      const code = input.value.trim();
-
-      if (code === "03302007") {
-        status.style.color = "#00ff41";
-        status.innerHTML = "AUTHENTICATION SUCCESSFUL<br>DECRYPTING CLEARANCE...";
-        
-        setTimeout(() => {
-          document.getElementById("loginScreen").style.display = "none";
-          document.getElementById("dashboard").style.display = "block";
-        }, 1200);
-      } 
-      else {
-        status.style.color = "#ff4444";
-        status.textContent = "ACCESS DENIED - INVALID CODE";
-        input.value = "";
-        input.focus();
-
-        setTimeout(() => status.textContent = "", 1000);
-      }
+    if(password === "YOURPASSWORDHERE") {
+        window.location.href = "access.html";
+    } else {
+        document.getElementById("error").innerText = "ACCESS DENIED";
     }
+}
+</script>
 
-    document.getElementById("codeInput").addEventListener("keypress", (e) => {
-      if (e.key === "Enter") attemptLogin();
-    });
-
-    window.onload = () => document.getElementById("codeInput").focus();
-  </script>
 </body>
 </html>
